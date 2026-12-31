@@ -39,3 +39,27 @@ DailyTask uses SQLite to store task information and notification subscriptions.
 
 ## Conclusion
 DailyTask provides a simple and effective way to manage everyday activities. It combines task organisation, reminders and progress tracking in one convenient web application.
+
+
+## 📸 Project Screenshots
+
+### 1. Dashboard and Add Task
+![Dashboard](DailyTask_Screenshots/01-dashboard-and-add-task.webp)
+
+### 2. Task Filters and Progress
+![Task Filters](DailyTask_Screenshots/02-task-filters-and-progress.webp)
+
+### 3. Task List and Calendar
+![Task Calendar](DailyTask_Screenshots/03-task-list-and-calendar.webp)
+
+### 4. Calendar Selected Date
+![Selected Date](DailyTask_Screenshots/04-calendar-selected-date-panel.webp)
+
+### 5. Calendar Empty Date
+![Empty Date](DailyTask_Screenshots/05-calendar-empty-date-message.webp)
+
+### 6. Desktop Reminder Notification
+![Reminder Notification](DailyTask_Screenshots/06-desktop-reminder-notification.webp)
+
+### 7. Notification Center
+![Notification Center](DailyTask_Screenshots/07-notification-center.webp)
