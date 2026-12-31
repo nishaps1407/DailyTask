@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyTask</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>DailyTask</h1>
+        <p>Organise your day, one task at a time.</p>
+    </header>
+
+    <main>
+
+        <h2>Welcome to your Dashboard!</h2>
+
+        <!-- Add New Task -->
+        <section>
+            <h3>Add a New Task</h3>
+
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter your task"
+            >
+
+            <p>Task Notes (Optional):</p>
+
+<textarea
+    id="taskNotes"
+    placeholder="Write additional details about your task..."
+    rows="3">
+</textarea>
+            
+            <p>Select Due Date:</p>
+            <input type="date" id="taskDate">
+
+            <p>Select Reminder Time:</p>
+            <input type="time" id="taskTime">
+
+            <p>Select Task Priority:</p>
+            <select id="taskPriority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <p>Select Task Category:</p>
+            <select id="taskCategory">
+                <option value="Study">Study</option>
+                <option value="Work">Work</option>
+                <option value="Personal">Personal</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <br><br>
+
+            <button id="addTaskBtn">Add Task</button>
+
+            <br><br>
+
+            <button id="enableNotificationsBtn">
+                Enable Notifications
+            </button>
+        </section>
+
+        <!-- Task Filters -->
+        <section>
+            <h3>Filter Tasks</h3>
+
+            <button id="allBtn">All Tasks</button>
+            <button id="pendingBtn">Pending Tasks</button>
+            <button id="completedBtn">Completed Tasks</button>
+        </section>
+
+        <!-- Daily Progress Tracker -->
+        <div class="progress-section">
+
+            <h3>Daily Progress</h3>
+
+            <p id="progressText">0% Completed</p>
+
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+
+        </div>
+
+        <!-- My Tasks -->
+        <section>
+
+            <h2>My Tasks</h2>
+
+            <!-- Search Tasks -->
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search your tasks..."
+            >
+
+            <!-- Category Filter -->
+            <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="Study">Study</option>
+                <option value="Work">Work</option>
+                <option value="Personal">Personal</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <!-- Deadline Filter -->
+<select id="deadlineFilter">
+    <option value="all">All Deadlines</option>
+    <option value="overdue">Overdue</option>
+    <option value="today">Due Today</option>
+    <option value="upcoming">Upcoming</option>
+    <option value="completed">Completed</option>
+</select>
+
+            <!-- Task Sorting -->
+            <select id="sortTasks">
+                <option value="default">Default Order</option>
+                <option value="high-low">High Priority First</option>
+                <option value="low-high">Low Priority First</option>
+                <option value="name-asc">Name: A to Z</option>
+                <option value="name-desc">Name: Z to A</option>
+            </select>
+
+            <!-- Monthly Calendar -->
+<div class="calendar-section">
+
+    <div class="calendar-header">
+    <button id="prevMonth" type="button">&#10094;</button>
+    <h2 id="calendarMonth">December 2026</h2>
+    <div class="calendar-actions">
+        <button id="todayBtn" type="button">Today</button>
+        <button id="nextMonth" type="button">&#10095;</button>
+    </div>
+</div>
+
+    <div class="calendar-weekdays">
+        <div>Sun</div>
+        <div>Mon</div>
+        <div>Tue</div>
+        <div>Wed</div>
+        <div>Thu</div>
+        <div>Fri</div>
+        <div>Sat</div>
+    </div>
+
+    <!-- Calendar Priority Legend -->
+<div class="calendar-legend">
+    <span><i class="legend-dot high"></i> High</span>
+    <span><i class="legend-dot medium"></i> Medium</span>
+    <span><i class="legend-dot low"></i> Low</span>
+    <span><i class="legend-dot completed"></i> Completed</span>
+</div>
+
+    <div id="calendarDays" class="calendar-days">
+    </div>
+    
+    <!-- Selected Date Tasks -->
+<div class="selected-date-tasks">
+    <div class="selected-date-header">
+        <h3 id="selectedDateTitle">Select a date</h3>
+        <button id="clearDateSelection" type="button">
+            Clear
+        </button>
+    </div>
+
+    <!-- Add View Tasks button here -->
+<button id="showSelectedDateTasks" type="button">
+    View Tasks
+</button>
+
+    <ul id="selectedDateTaskList"></ul>
+</div>
+</div>
+
+            <!-- Task List -->
+            <ul id="taskList"></ul>
+
+        </section>
+
+        <!-- Task Summary -->
+        <section>
+
+            <h3>Task Summary</h3>
+
+            <p>
+                All Tasks:
+                <span id="allCount">0</span>
+            </p>
+
+            <p>
+                Pending Tasks:
+                <span id="pendingCount">0</span>
+            </p>
+
+            <p>
+                Completed Tasks:
+                <span id="completedCount">0</span>
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>DailyTask @ 2026</p>
+    </footer>
+
+    <!-- In-Website Reminder Popup -->
+<div id="websiteReminder" class="website-reminder" style="display: none;">
+
+    <h3>🔔 DailyTask Reminder!</h3>
+
+    <p id="websiteReminderMessage"></p>
+
+    <button id="closeWebsiteReminder" type="button">
+        Got it!
+    </button>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
