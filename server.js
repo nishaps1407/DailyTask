@@ -6,7 +6,7 @@ require("dotenv").config();
 const webpush = require("web-push");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // ==========================================
 // 1. CONFIGURE WEB PUSH
